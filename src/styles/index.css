@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #080b12;
+  --bg-surface: #111827;
+  --bg-surface-glass: rgba(17, 24, 39, 0.86);
+  --bg-elevated: #172033;
+  --bg-hover: #1e293b;
+
+  --accent-cyan: #22d3ee;
+  --accent-violet: #a78bfa;
+  --accent-green: #4ade80;
+  --accent-amber: #fbbf24;
+  --accent-rose: #fb7185;
+
+  --text-primary: #e5e7eb;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-accent: rgba(34, 211, 238, 0.38);
+
+  --glow-cyan: 0 0 24px -6px rgba(34, 211, 238, 0.35);
+  --glow-violet: 0 0 24px -6px rgba(167, 139, 250, 0.32);
+  --glow-green: 0 0 20px -6px rgba(74, 222, 128, 0.32);
+
+  --nav-height: 68px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+[data-accent="violet"] {
+  --accent-cyan: #a78bfa;
+  --accent-violet: #22d3ee;
+  --border-accent: rgba(167, 139, 250, 0.4);
+  --glow-cyan: 0 0 24px -6px rgba(167, 139, 250, 0.38);
+}
+
+[data-accent="emerald"] {
+  --accent-cyan: #4ade80;
+  --accent-violet: #22d3ee;
+  --border-accent: rgba(74, 222, 128, 0.4);
+  --glow-cyan: 0 0 24px -6px rgba(74, 222, 128, 0.34);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  overflow-x: clip;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 65% 40% at 50% -8%, rgba(34, 211, 238, 0.08), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 90% 10%, rgba(167, 139, 250, 0.06), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Cards and surfaces */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.surface-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+}
+
+.surface-glass {
+  background: var(--bg-surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glow-accent {
+  border-color: var(--border-accent);
+  box-shadow: var(--glow-cyan);
+}
+
+.glow-violet {
+  box-shadow: var(--glow-violet);
+}
+
+.glow-green {
+  box-shadow: var(--glow-green);
+}
+
+/* Touch targets & focus */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling for horizontal weekly grid & galleries */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+}
+
+/* Tabular figures for live clock & metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom nav safe padding */
+.pb-nav {
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 1.25rem);
+}
+
+@media (min-width: 1024px) {
+  .pb-nav {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Subtle pop animation for completion checks */
+@keyframes pop-check {
+  0% {
+    transform: scale(0.84);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pop-check {
+  animation: pop-check 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-fade-slide-in {
+  animation: fade-slide-in 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

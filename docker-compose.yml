@@ -1,0 +1,19 @@
+services:
+  sam-tracker:
+    build: .
+    container_name: sam-tracker-2027
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      - NODE_ENV=production
+      - PORT=8787
+      - DATA_DIR=/data
+      # Optional Web Push VAPID keys:
+      # - VAPID_PUBLIC_KEY=${VAPID_PUBLIC_KEY}
+      # - VAPID_PRIVATE_KEY=${VAPID_PRIVATE_KEY}
+    volumes:
+      - sam_tracker_data:/data
+
+volumes:
+  sam_tracker_data:
